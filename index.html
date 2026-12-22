@@ -1,0 +1,2637 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#2563EB" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MSS Price" />
+  <title>MSS Price List</title>
+  <!-- iPhone Home Screen App Icon -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E40AF'/%3E%3Cstop offset='100%25' stop-color='%232563EB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='88' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='800' font-size='44'%3EMSS%3C/text%3E%3Ctext x='90' y='124' text-anchor='middle' fill='%2393C5FD' font-family='sans-serif' font-weight='700' font-size='20'%3EPRICE LIST%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --primary-light: #EFF6FF;
+      --emerald: #059669;
+      --emerald-bg: #ECFDF5;
+      --amber: #D97706;
+      --amber-bg: #FFFBEB;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --bg-app: #F1F5F9;
+      --bg-card: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Pyidaungsu", "Noto Sans Myanmar", sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 600px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 84px;
+      position: relative;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #1E40AF 0%, #2563EB 100%);
+      color: #FFFFFF;
+      padding: calc(16px + env(safe-area-inset-top)) 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .app-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .count-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.35);
+      color: #E2E8F0;
+      cursor: pointer;
+    }
+
+    .sync-pill.online {
+      background: rgba(16, 185, 129, 0.28);
+      color: #A7F3D0;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94A3B8;
+    }
+
+    .sync-pill.online .sync-dot {
+      background: #34D399;
+      box-shadow: 0 0 6px #34D399;
+    }
+
+    .header-sub {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-header {
+      background: #FFFFFF;
+      color: var(--primary);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-header-icon {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-sm);
+      width: 35px;
+      height: 35px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .sticky-controls {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 38px 11px 38px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      background-color: #F8FAFC;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background-color: #FFFFFF;
+    }
+
+    .btn-clear-search {
+      position: absolute;
+      right: 8px;
+      background: #E2E8F0;
+      color: #475569;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .btn-clear-search.visible {
+      display: flex;
+    }
+
+    .pills-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-top: 10px;
+      scrollbar-width: none;
+    }
+
+    .pills-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      flex: 0 0 auto;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background-color: #F8FAFC;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .group-pills-row {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      margin-top: 8px;
+    }
+
+    .group-pill {
+      flex: 0 0 auto;
+      padding: 4px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid #CBD5E1;
+      background-color: #FFFFFF;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .group-pill.active {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px 4px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .items-list {
+      padding: 6px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      word-break: break-word;
+      margin-bottom: 5px;
+    }
+
+    .item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: #F1F5F9;
+      color: #334155;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .group-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .uom-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .price-block {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .new-price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+
+    .new-price span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .old-price {
+      font-size: 0.76rem;
+      color: #94A3B8;
+      text-decoration: line-through;
+      margin-top: 1px;
+    }
+
+    .pct-badge {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .pct-up {
+      background-color: var(--emerald-bg);
+      color: var(--emerald);
+    }
+
+    .pct-same {
+      background-color: #F1F5F9;
+      color: #64748B;
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 9px;
+      border-top: 1px solid #F1F5F9;
+      gap: 8px;
+    }
+
+    .date-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-edit {
+      background: #F8FAFC;
+      color: #475569;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .btn-add-cart {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 7px 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .btn-add-cart.in-cart {
+      background: var(--emerald);
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    .calc-container, .manage-container, .notepad-container {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .summary-card {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .summary-label {
+      font-size: 0.8rem;
+      color: #94A3B8;
+    }
+
+    .summary-total {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #34D399;
+      margin: 4px 0 12px;
+    }
+
+    .summary-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .btn-copy-order {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .btn-clear-cart {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FCA5A5;
+      border: 1px solid rgba(252, 165, 165, 0.3);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #F1F5F9;
+      padding: 4px;
+      border-radius: var(--radius-sm);
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .qty-val {
+      min-width: 26px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .panel-box {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-heading {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .panel-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .sync-box {
+      background: linear-gradient(135deg, #EFF6FF 0%, #F0FDF4 100%);
+      border: 1.5px solid #BFDBFE;
+    }
+
+    .sync-input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sync-status-banner {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-tool {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-tool.primary {
+      background: var(--primary-light);
+      border-color: #BFDBFE;
+      color: var(--primary);
+    }
+
+    .btn-tool.danger {
+      background: var(--danger-bg);
+      border-color: #FECACA;
+      color: var(--danger);
+    }
+
+    .notepad-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .notepad-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-note-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 9px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-note-secondary {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-note-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #FECACA;
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .notepad-table-wrap {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notepad-table {
+      width: 100%;
+      min-width: 1030px;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    .notepad-table th {
+      background: #EFF6FF;
+      color: #1E3A8A;
+      font-weight: 800;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid #E2E8F0;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .notepad-table td {
+      padding: 6px;
+      border-bottom: 1px solid #F1F5F9;
+      border-right: 1px solid #F1F5F9;
+      vertical-align: middle;
+    }
+
+    .note-cell-input {
+      width: 100%;
+      padding: 7px 8px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      background: #F8FAFC;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .note-cell-input:focus {
+      border-color: var(--primary);
+      background: #FFFFFF;
+    }
+
+    .note-combo {
+      position: relative;
+      width: 100%;
+    }
+
+    .note-combo-menu {
+      position: fixed;
+      z-index: 90;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+      max-height: 220px;
+      overflow-y: auto;
+      display: none;
+    }
+
+    .note-combo-menu.open {
+      display: block;
+    }
+
+    .note-combo-option {
+      padding: 8px 10px;
+      font-size: 0.81rem;
+      cursor: pointer;
+      border-bottom: 1px solid #F1F5F9;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .note-combo-option:hover {
+      background: #EFF6FF;
+    }
+
+    .note-combo-meta {
+      font-size: 0.7rem;
+      color: #64748B;
+    }
+
+    .btn-row-del {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #FECACA;
+      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 600px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 40;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      padding: 4px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 0;
+      right: 26%;
+      background: var(--danger);
+      color: #FFFFFF;
+      font-size: 0.65rem;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-badge.visible {
+      display: flex;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-sheet {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 20px 20px 0 0;
+      padding: 20px 18px 24px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    @media (min-width: 600px) {
+      .modal-sheet {
+        border-radius: 20px;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .btn-close-modal {
+      background: #F1F5F9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: #F8FAFC;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      background: #FFFFFF;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-save {
+      flex: 1;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-delete-item {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #FECACA;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      z-index: 100;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast">Saved!</div>
+
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-title-wrap">
+        <div class="header-title-row">
+          <h1 class="app-title">MSS Price List</h1>
+          <span id="totalBadge" class="count-badge">241 Items</span>
+          <span id="headerSyncPill" class="sync-pill" onclick="switchTab('manage')" title="Cloud Sync Settings">
+            <span class="sync-dot"></span>
+            <span id="headerSyncLabel">Local Only</span>
+          </span>
+        </div>
+        <div class="header-sub">Multi-Device Sync • 05.12.2026 ဈေးနှုန်းစာရင်း</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-header" onclick="openItemModal()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Add
+        </button>
+        <button type="button" class="btn-header-icon" title="Share App Link" onclick="shareAppLink()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- TAB 1: PRICE LIST CATALOG -->
+    <main id="view-catalog" class="view-panel active">
+      <div class="sticky-controls">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="ပစ္စည်းအမည်၊ Code၊ အုပ်စု ရှာရန်..."
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="btn-clear-search" onclick="clearSearch()">✕</button>
+        </div>
+        <div id="categoryPills" class="pills-row"></div>
+        <div id="groupPills" class="pills-row group-pills-row"></div>
+      </div>
+
+      <div class="results-meta">
+        <span id="filterSummaryText">ပြသထားသော ပစ္စည်း: 241 မျိုး</span>
+        <span id="activeFilterTag">All</span>
+      </div>
+
+      <div id="itemsList" class="items-list"></div>
+    </main>
+
+    <!-- TAB 2: QUICK ORDER / CALCULATOR -->
+    <section id="view-cart" class="view-panel">
+      <div class="calc-container">
+        <div class="summary-card">
+          <div class="summary-label">စုစုပေါင်း ကျသင့်ငွေ (Total MSS Sale Price)</div>
+          <div id="cartTotalAmount" class="summary-total">0 MMK</div>
+          <div class="summary-actions">
+            <button type="button" class="btn-copy-order" onclick="copyOrderToClipboard()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Order စာရင်း Copy ကူးမည်
+            </button>
+            <button type="button" class="btn-clear-cart" onclick="clearCart()">ရှင်းမည်</button>
+          </div>
+        </div>
+        <div id="cartItemsList" class="items-list" style="padding: 0;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NOTE PAD (ORDER REGISTER) -->
+    <section id="view-notepad" class="view-panel">
+      <div class="notepad-container">
+        <div class="panel-box">
+          <div class="notepad-toolbar">
+            <div>
+              <div class="panel-heading" style="margin-bottom:2px;">Note pad — Order Register</div>
+              <div class="panel-desc" style="margin-bottom:0;">
+                စဉ်နှင့် <code>09-</code> အလိုအလျောက် • <code>jel</code>, <code>90</code>, <code>g</code> ရိုက်ရှာပြီး ရွေးပါ
+              </div>
+            </div>
+            <div class="notepad-actions">
+              <button type="button" class="btn-note-primary" onclick="addNoteRow()">+ Row ထည့်မည်</button>
+              <button type="button" class="btn-note-secondary" onclick="exportNotepadCSV()">CSV ထုတ်မည်</button>
+              <button type="button" class="btn-note-danger" onclick="clearNotepadRows()">ရှင်းမည်</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="notepad-table-wrap">
+          <table class="notepad-table">
+            <thead>
+              <tr>
+                <th style="width:54px; text-align:center;">စဉ်</th>
+                <th style="min-width:130px;">အမည်</th>
+                <th style="min-width:140px;">ဆိုင်အမည်</th>
+                <th style="min-width:145px;">ဖုန်းနံပါတ်</th>
+                <th style="min-width:170px;">လိပ်စာ</th>
+                <th style="min-width:240px;">ပစ္စည်းအမျိုးအစား</th>
+                <th style="width:105px;">အရေအတွက်</th>
+                <th style="min-width:140px;">မှတ်ချက်</th>
+                <th style="width:52px; text-align:center;">ဖျက်</th>
+              </tr>
+            </thead>
+            <tbody id="notepadBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MANAGE, CLOUD SYNC & BACKUP -->
+    <section id="view-manage" class="view-panel">
+      <div class="manage-container">
+        <!-- Multi-Device Cloud Sync Box -->
+        <div class="panel-box sync-box">
+          <div class="panel-heading">☁️ Multi-Device Cloud Sync (Device အများကြီးသုံးရန်)</div>
+          <div class="panel-desc">
+            iPhone, Android နှင့် Laptop များတွင် အချက်အလက် တူညီစေရန် တူညီသော <strong>Room Code</strong> တစ်ခု ရိုက်ထည့်ပြီး ချိတ်ဆက်ပါ။
+          </div>
+          <div class="sync-input-row">
+            <input type="text" id="syncRoomInput" class="form-control" placeholder="ဥပမာ: mss-shop-01" />
+            <button type="button" class="btn-note-primary" style="white-space:nowrap; padding:0 16px;" onclick="connectSyncRoom()">ချိတ်ဆက်မည်</button>
+          </div>
+          <div class="sync-status-banner">
+            <span id="syncDetailText">မချိတ်ဆက်ရသေးပါ (စက်ထဲတွင်သာ သိမ်းထားသည်)</span>
+            <button type="button" id="btnDisconnectSync" class="btn-note-danger" style="padding:4px 9px; font-size:0.74rem; display:none;" onclick="disconnectSyncRoom()">ဖြုတ်မည်</button>
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px;">
+            <button type="button" class="btn-note-secondary" style="flex:1;" onclick="shareAppLink()">📤 App Link နှင့် Room Code Share မည်</button>
+          </div>
+          <div style="margin-top:8px;">
+            <button type="button" class="btn-note-secondary" style="width:100%; font-size:0.76rem; color:#475569;" onclick="openFirebaseModal()">⚙️ ကိုယ်ပိုင် Firebase Config ထည့်ရန် (GitHub Hosting အတွက်)</button>
+          </div>
+        </div>
+
+        <!-- iPhone Install Guide Box -->
+        <div class="panel-box">
+          <div class="panel-heading">📱 iPhone မှာ App အဖြစ် တင်သုံးနည်း</div>
+          <div class="panel-desc" style="margin-bottom:0; line-height:1.6;">
+            1. <strong>Safari</strong> Browser ဖြင့် GitHub Pages Link ကို ဖွင့်ပါ။<br/>
+            2. အောက်ခြေအလယ်ရှိ <strong>Share (↑)</strong> ခလုတ်ကို နှိပ်ပါ။<br/>
+            3. <strong>Add to Home Screen</strong> ကို ရွေးပြီး Add နှိပ်ပါ။
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-heading">ပစ္စည်းအသစ် ထပ်ထည့်ရန် (Add New Product)</div>
+          <div class="panel-desc">စာရွက်အသစ်များမှ ပစ္စည်းများကို ကိုယ်တိုင် ထည့်သွင်းနိုင်ပါသည်။</div>
+          <button type="button" class="btn-save" style="width: 100%;" onclick="openItemModal()">
+            + ပစ္စည်းအသစ် ထည့်မည် (Add New Item)
+          </button>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-heading">Backup ထုတ်ရန် နှင့် ပြန်ထည့်ရန်</div>
+          <div class="panel-desc">Excel ဖြင့်ကြည့်ရန် CSV ထုတ်နိုင်သလို JSON Backup ဖိုင်လည်း သိမ်းဆည်းနိုင်ပါသည်။</div>
+          <div class="action-grid">
+            <button type="button" class="btn-tool primary" onclick="exportCSV()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              Excel (CSV) ထုတ်မည်
+            </button>
+            <button type="button" class="btn-tool primary" onclick="exportJSON()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Backup (JSON) သိမ်းမည်
+            </button>
+            <label class="btn-tool" style="cursor: pointer;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              Backup ပြန်ထည့်မည်
+              <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="importJSON(event)" />
+            </label>
+            <button type="button" class="btn-tool danger" onclick="openResetModal()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+              မူလ (၆) ရွက်စာ ပြန်ထားမည်
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button type="button" id="nav-catalog" class="nav-btn active" onclick="switchTab('catalog')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+        <span>Price List</span>
+      </button>
+      <button type="button" id="nav-cart" class="nav-btn" onclick="switchTab('cart')">
+        <span id="cartNavBadge" class="nav-badge">0</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <span>Order တွက်မည်</span>
+      </button>
+      <button type="button" id="nav-notepad" class="nav-btn" onclick="switchTab('notepad')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+        <span>Note pad</span>
+      </button>
+      <button type="button" id="nav-manage" class="nav-btn" onclick="switchTab('manage')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <span>Sync / စီမံရန်</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ADD / EDIT ITEM MODAL -->
+  <div id="itemModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title">ပစ္စည်းအသစ် ထည့်ရန်</h2>
+        <button type="button" class="btn-close-modal" onclick="closeItemModal()">✕</button>
+      </div>
+      <form id="itemForm" class="form-grid" onsubmit="saveItemForm(event)">
+        <input type="hidden" id="editItemId" />
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Category (အဓိကအုပ်စု)</label>
+            <input type="text" id="fieldCategory" class="form-control" list="catSuggestions" required placeholder="ဥပမာ: Food & Beverage" />
+            <datalist id="catSuggestions">
+              <option value="Food & Beverage"></option>
+              <option value="Home Care"></option>
+              <option value="Padlock"></option>
+              <option value="Personal Care"></option>
+              <option value="Stationery & Tape"></option>
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label>Item Group (အုပ်စုခွဲ)</label>
+            <input type="text" id="fieldGroup" class="form-control" required placeholder="ဥပမာ: Biscuit" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Internal Reference (Code)</label>
+            <input type="text" id="fieldCode" class="form-control" required placeholder="ဥပမာ: MT-FBBT001" />
+          </div>
+          <div class="form-group">
+            <label>UOM (ယူနစ်)</label>
+            <select id="fieldUom" class="form-control">
+              <option value="Pcs">Pcs</option>
+              <option value="Pack">Pack</option>
+              <option value="Box">Box</option>
+              <option value="L">L</option>
+              <option value="doz">doz</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>ပစ္စည်းအမည် (Item Name)</label>
+          <input type="text" id="fieldName" class="form-control" required placeholder="ပစ္စည်းအမည် အပြည့်အစုံ ရိုက်ထည့်ပါ" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>ဈေးဟောင်း (04.11.2026)</label>
+            <input type="number" id="fieldOldPrice" class="form-control" min="0" step="1" required placeholder="2000" />
+          </div>
+          <div class="form-group">
+            <label>လက်ရှိဈေးသစ် (05.12.2026)</label>
+            <input type="number" id="fieldNewPrice" class="form-control" min="0" step="1" required placeholder="2000" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btnDeleteItem" class="btn-delete-item" style="display:none;" onclick="deleteCurrentItem()">ဖျက်မည်</button>
+          <button type="submit" class="btn-save">သိမ်းဆည်းမည် (Save)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FIREBASE CONFIG MODAL (FOR GITHUB PAGES HOSTING) -->
+  <div id="firebaseModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 class="modal-title">Firebase Config ထည့်သွင်းရန်</h2>
+        <button type="button" class="btn-close-modal" onclick="closeFirebaseModal()">✕</button>
+      </div>
+      <p style="font-size:0.8rem; color:#475569; margin-bottom:10px; line-height:1.5;">
+        GitHub Pages တွင် Multi-Device Cloud Sync သုံးလိုပါက Firebase Console မှ <code>firebaseConfig</code> JSON ကို အောက်တွင် Paste ချပြီး Save နှိပ်ပါ။ (မထည့်ဘဲ Local / Backup စနစ်ဖြင့်လည်း အပြည့်အဝ သုံးနိုင်ပါသည်)
+      </p>
+      <textarea id="firebaseConfigInput" class="form-control" rows="6" style="font-family:monospace; font-size:0.78rem;" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+      <div class="modal-footer">
+        <button type="button" class="btn-edit" style="padding:12px;" onclick="closeFirebaseModal()">ပိတ်မည်</button>
+        <button type="button" class="btn-save" onclick="saveCustomFirebaseConfig()">သိမ်းပြီး ချိတ်ဆက်မည်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET CONFIRMATION MODAL -->
+  <div id="resetModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 class="modal-title">မူလစာရင်းအတိုင်း ပြန်ထားမလား?</h2>
+        <button type="button" class="btn-close-modal" onclick="closeResetModal()">✕</button>
+      </div>
+      <p style="font-size:0.88rem; color:#475569; margin-bottom:16px;">
+        ကိုယ်တိုင် အသစ်ထည့်ထားသော ပစ္စည်းများ ပျက်သွားပြီး မူလစာရွက် (၆) ရွက်ထဲက ပစ္စည်း ၂၄၁ မျိုးအတိုင်း ပြန်ဖြစ်သွားပါမည်။
+      </p>
+      <div class="modal-footer">
+        <button type="button" class="btn-edit" style="flex:1; justify-content:center; padding:12px;" onclick="closeResetModal()">မလုပ်တော့ပါ</button>
+        <button type="button" class="btn-delete-item" style="flex:1;" onclick="confirmResetData()">ပြန်ထားမည် (Reset)</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ========================================================================
+       OPTIONAL: ကိုယ်ပိုင် Firebase Config ရှိပါက ဒီနေရာတွင် တိုက်ရိုက်ထည့်ထားနိုင်ပါသည်
+       ======================================================================== */
+    const EMBEDDED_FIREBASE_CONFIG = null;
+
+    /* ========================================================================
+       COMPLETE 241-ITEM PRE-LOADED DATASET (ALL 6 SHEETS)
+       ======================================================================== */
+    const RAW_DEFAULT_ITEMS = [
+      ["MT-FBBT001", "MAMITO MARIE SMALL 90 G", "Food & Beverage", "Biscuit", "Pack", 2000, 2000, "0%"],
+      ["MT-FBBT002", "MAMITO MARIE BIG 235 G", "Food & Beverage", "Biscuit", "Pack", 3800, 3800, "0%"],
+      ["MT-FBBT003", "MAMITO CHICKEN SMALL 90 G", "Food & Beverage", "Biscuit", "Pack", 2000, 2000, "0%"],
+      ["MT-FBBT004", "MAMITO CHICKEN BIG 260 G", "Food & Beverage", "Biscuit", "Pack", 5500, 5500, "0%"],
+      ["MT-FBBT005", "MAMITO CHOCOLATE SMALL 90 G", "Food & Beverage", "Biscuit", "Pack", 2000, 2000, "0%"],
+      ["MT-FBBT006", "MAMITO EGG BIG 240 G", "Food & Beverage", "Biscuit", "Pack", 3800, 3800, "0%"],
+      ["MT-FBBT007", "MAMITO CANNED FISH 150g", "Food & Beverage", "Canned Fish", "Pcs", 2300, 2300, "0%"],
+      ["MT-FBBT008", "MAMITO CANNED FISH 450g", "Food & Beverage", "Canned Fish", "Pcs", 4700, 4700, "0%"],
+      ["KT-FBJL001", "KITO ဓါးပုံဂျယ်လီ (Strawberry)", "Food & Beverage", "Jelly", "Pack", 10000, 10500, "5%"],
+      ["KT-FBJL002", "KITO ဓါးပုံဂျယ်လီ (Blueberry)", "Food & Beverage", "Jelly", "Pack", 10000, 10500, "5%"],
+      ["KT-FBJL003", "KITO ဓါးပုံဂျယ်လီ (Orange)", "Food & Beverage", "Jelly", "Pack", 10000, 10500, "5%"],
+      ["KT-FBJL004", "KITO ဓါးပုံဂျယ်လီ (Promotion)", "Food & Beverage", "Jelly", "Pcs", 400, 420, "5%"],
+      ["OP-HCDW001", "One Plus Dish Wash Lemon (530ml)", "Home Care", "Dish Wash", "Pcs", 2650, 2680, "1%"],
+      ["OP-HCDW002", "One Plus Dish Wash Lemon (900ml)", "Home Care", "Dish Wash", "Pcs", 6700, 7040, "5%"],
+      ["OP-HCDW003", "One Plus Dish Wash Lemon (2L)", "Home Care", "Dish Wash", "Pcs", 12150, 12760, "5%"],
+      ["OP-HCDW004", "One Plus Dish Wash Lemon (5L)", "Home Care", "Dish Wash", "Pcs", 22900, 24050, "5%"],
+      ["OP-HCDW005", "One Plus Dish Wash Lemon (18L)", "Home Care", "Dish Wash", "Pcs", 83600, 87780, "5%"],
+      ["OP-HCDW006", "One Plus Dish Wash Lemon (1L Liquid)", "Home Care", "Dish Wash", "L", 2300, 2420, "5%"],
+      ["OP-HCDW007", "One Plus Dish Wash Lemon 1L (Repacked)", "Home Care", "Dish Wash", "Pcs", 1320, 1390, "5%"],
+      ["OP-HCDW008", "One Plus Dishwash 530ml (FOC)", "Home Care", "Dish Wash", "Pcs", 1320, 1390, "5%"],
+      ["PC-HCDW001", "Pco Dish Wash Lemon (500ml)", "Home Care", "Dish Wash", "Pcs", 2480, 2600, "5%"],
+      ["OP-HCGC001", "One Plus Glass Cleaner Blue Ocean (500ml)", "Home Care", "Glass Cleaner", "Pcs", 3520, 3700, "5%"],
+      ["OP-HCGC002", "One Plus Glass Cleaner Blue Ocean (1L)", "Home Care", "Glass Cleaner", "Pcs", 2420, 2540, "5%"],
+      ["OP-HCGC003", "One Plus Glass Cleaner (1L Liquid)", "Home Care", "Glass Cleaner", "L", 1820, 1910, "5%"],
+      ["OP-HCLD001", "One Plus Laundry Detergent Blossom (1L)", "Home Care", "Laundry Detergent", "Pcs", 12100, 12710, "5%"],
+      ["OP-HCLD002", "One Plus Laundry Detergent Blossom (2L)", "Home Care", "Laundry Detergent", "Pcs", 22550, 23680, "5%"],
+      ["OP-HCLD003", "One Plus Liquid Detergent Blossom Tender 500g (Pouch)", "Home Care", "Laundry Detergent", "Pcs", 4180, 4390, "5%"],
+      ["OP-HCLD004", "One Plus Laundry Detergent Blossom (1L Liquid)", "Home Care", "Laundry Detergent", "L", 6700, 7040, "5%"],
+      ["OP-HCLD005", "One Plus Laundry Detergent Blossom Tender 250ml (Pouch)", "Home Care", "Laundry Detergent", "Pcs", 2180, 2290, "5%"],
+      ["OP-HCLD006", "One Plus Laundry Detergent Blossom Tender 470ml (Pouch)", "Home Care", "Laundry Detergent", "Pcs", 3400, 3570, "5%"],
+      ["OP-HCLD007", "One Plus Laundry Detergent Goat Milk (1L)", "Home Care", "Laundry Detergent", "Pcs", 12100, 12710, "5%"],
+      ["OP-HCLD008", "One Plus Laundry Detergent Goat Milk (2L)", "Home Care", "Laundry Detergent", "Pcs", 22550, 23680, "5%"],
+      ["OP-HCLD009", "One Plus Laundry Detergent Goat Milk (1L Liquid)", "Home Care", "Laundry Detergent", "L", 6700, 7040, "5%"],
+      ["OP-HCLD010", "One Plus Laundry Detergent Goat Milk 250ml (Pouch)", "Home Care", "Laundry Detergent", "Pcs", 2180, 2290, "5%"],
+      ["OP-HCLD011", "One Plus Laundry Detergent Goat Milk 470ml (Pouch)", "Home Care", "Laundry Detergent", "Pcs", 3400, 3570, "5%"],
+      ["OP-HCLD012", "One Plus Laundry Detergent Navy Ultra (1L)", "Home Care", "Laundry Detergent", "Pcs", 12100, 12710, "5%"],
+      ["OP-HCLD013", "One Plus Laundry Detergent Navy Ultra (2L)", "Home Care", "Laundry Detergent", "Pcs", 22550, 23680, "5%"],
+      ["OP-HCLD014", "One Plus Laundry Detergent Navy Ultra 250ml (Pouch)", "Home Care", "Laundry Detergent", "Pcs", 2180, 2290, "5%"],
+      ["OP-HCLD015", "One Plus Laundry Detergent Navy Ultra 470ml (Pouch)", "Home Care", "Laundry Detergent", "Pcs", 3400, 3570, "5%"],
+      ["OP-HCLD016", "One Plus Laundry Detergent Soft Deluxe (1L)", "Home Care", "Laundry Detergent", "Pcs", 12100, 12710, "5%"],
+      ["OP-HCLD017", "One Plus Laundry Detergent Soft Deluxe (2L)", "Home Care", "Laundry Detergent", "Pcs", 22550, 23680, "5%"],
+      ["OP-HCLD018", "One Plus Laundry Detergent Soft Deluxe 250ml (Pouch)", "Home Care", "Laundry Detergent", "Pcs", 2180, 2290, "5%"],
+      ["OP-HCLD019", "One Plus Laundry Detergent Soft Deluxe 470ml (Pouch)", "Home Care", "Laundry Detergent", "Pcs", 3400, 3570, "5%"],
+      ["RL-PLAL001", "Rarlux Alarm Lock 70mm Short", "Padlock", "Alarm Lock", "Pcs", 40100, 42110, "5%"],
+      ["RL-PLAL002", "Rarlux Alarm Lock 70mm Long", "Padlock", "Alarm Lock", "Pcs", 42700, 44840, "5%"],
+      ["RL-PLBT001", "Rarlux Gold Security Key Ball Type 40mm Long", "Padlock", "Ball Type", "Pcs", 34100, 35810, "5%"],
+      ["RL-PLBT002", "Rarlux Gold Security Key Ball Type 40mm Short", "Padlock", "Ball Type", "Pcs", 33700, 35390, "5%"],
+      ["RL-PLBT003", "Rarlux Gold Security Key Ball Type 45mm Long", "Padlock", "Ball Type", "Pcs", 41600, 43680, "5%"],
+      ["RL-PLBT004", "Rarlux Gold Security Key Ball Type 45mm Short", "Padlock", "Ball Type", "Pcs", 39100, 41060, "5%"],
+      ["RL-PLBT005", "Rarlux Gold Security Key Ball Type 50mm Long", "Padlock", "Ball Type", "Pcs", 46100, 48410, "5%"],
+      ["RL-PLBT006", "Rarlux Gold Security Key Ball Type 50mm Short", "Padlock", "Ball Type", "Pcs", 44650, 46880, "5%"],
+      ["RL-PLCV001", "Rarlux Cover Lock 20mm Short", "Padlock", "Cover Lock", "Pcs", 5400, 5670, "5%"],
+      ["RL-PLCV002", "Rarlux Cover Lock 20mm Long", "Padlock", "Cover Lock", "Pcs", 6000, 6300, "5%"],
+      ["RL-PLCV003", "Rarlux Cover Lock 25mm Short", "Padlock", "Cover Lock", "Pcs", 6450, 6770, "5%"],
+      ["RL-PLCV004", "Rarlux Cover Lock 25mm Long", "Padlock", "Cover Lock", "Pcs", 7100, 7460, "5%"],
+      ["RL-PLCV005", "Rarlux Cover Lock 30mm Short", "Padlock", "Cover Lock", "Pcs", 8650, 9080, "5%"],
+      ["RL-PLCV006", "Rarlux Cover Lock 30mm Long", "Padlock", "Cover Lock", "Pcs", 9500, 9980, "5%"],
+      ["RL-PLCV007", "Rarlux Cover Lock 40mm Short", "Padlock", "Cover Lock", "Pcs", 10800, 11340, "5%"],
+      ["RL-PLCV008", "Rarlux Cover Lock 40mm Long", "Padlock", "Cover Lock", "Pcs", 12000, 12600, "5%"],
+      ["RL-PLCV009", "Rarlux Cover Lock 50mm Short", "Padlock", "Cover Lock", "Pcs", 15500, 16280, "5%"],
+      ["RL-PLCV010", "Rarlux Cover Lock 50mm Long", "Padlock", "Cover Lock", "Pcs", 17000, 17850, "5%"],
+      ["RL-PLEU001", "Rarlux Euro Gold Security Key 30mm Long", "Padlock", "Euro Gold", "Pcs", 13970, 14670, "5%"],
+      ["RL-PLEU002", "Rarlux Euro Gold Security Key 20mm Short", "Padlock", "Euro Gold", "Pcs", 7100, 7460, "5%"],
+      ["RL-PLEU003", "Rarlux Euro Gold Security Key 25mm Long", "Padlock", "Euro Gold", "Pcs", 9080, 9530, "5%"],
+      ["RL-PLEU004", "Rarlux Euro Gold Security Key 25mm Short", "Padlock", "Euro Gold", "Pcs", 8640, 9070, "5%"],
+      ["RL-PLEU005", "Rarlux Euro Gold Security Key 20mm Long", "Padlock", "Euro Gold", "Pcs", 7420, 7790, "5%"],
+      ["RL-PLEU006", "Rarlux Euro Gold Security Key 30mm Short", "Padlock", "Euro Gold", "Pcs", 13530, 14210, "5%"],
+      ["RL-PLEU007", "Rarlux Euro Gold Security Key 35mm Long", "Padlock", "Euro Gold", "Pcs", 16880, 17720, "5%"],
+      ["RL-PLEU008", "Rarlux Euro Gold Security Key 35mm Short", "Padlock", "Euro Gold", "Pcs", 16120, 16930, "5%"],
+      ["RL-PLEU009", "Rarlux Euro Gold Security Key 40mm Long", "Padlock", "Euro Gold", "Pcs", 21060, 22110, "5%"],
+      ["RL-PLEU010", "Rarlux Euro Gold Security Key 40mm Short", "Padlock", "Euro Gold", "Pcs", 19860, 20850, "5%"],
+      ["RL-PLEU011", "Rarlux Euro Gold Security Key 50mm Long", "Padlock", "Euro Gold", "Pcs", 32620, 34250, "5%"],
+      ["RL-PLEU012", "Rarlux Euro Gold Security Key 50mm Short", "Padlock", "Euro Gold", "Pcs", 31400, 32970, "5%"],
+      ["RL-PLEP001", "Rarlux Exposed Silver Security Key 40mm Short", "Padlock", "Exposed", "Pcs", 26050, 27350, "5%"],
+      ["RL-PLEP002", "Rarlux Exposed Silver Security Key 50mm Short", "Padlock", "Exposed", "Pcs", 29150, 30610, "5%"],
+      ["RL-PLEP003", "Rarlux Exposed Silver Security Key 60mm Short", "Padlock", "Exposed", "Pcs", 35150, 36910, "5%"],
+      ["RL-PLEC001", "Rarlux Exposed Silver Cover Security Key 40mm", "Padlock", "Exposed Cover", "Pcs", 31050, 32600, "5%"],
+      ["RL-PLEC002", "Rarlux Exposed Silver Cover Security Key 50mm", "Padlock", "Exposed Cover", "Pcs", 34550, 36280, "5%"],
+      ["RL-PLEC003", "Rarlux Exposed Silver Cover Security Key 60mm", "Padlock", "Exposed Cover", "Pcs", 40550, 42580, "5%"],
+      ["RL-PLGD001", "Rarlux Gold Security Key 20mm Short", "Padlock", "Gold", "Pcs", 4550, 4780, "5%"],
+      ["RL-PLGD002", "Rarlux Gold Security Key 20mm Long", "Padlock", "Gold", "Pcs", 5000, 5250, "5%"],
+      ["RL-PLGD003", "Rarlux Gold Security Key 25mm Short", "Padlock", "Gold", "Pcs", 5000, 5250, "5%"],
+      ["RL-PLGD004", "Rarlux Gold Security Key 25mm Long", "Padlock", "Gold", "Pcs", 5550, 5830, "5%"],
+      ["RL-PLGD005", "Rarlux Gold Security Key 32mm Short", "Padlock", "Gold", "Pcs", 7100, 7460, "5%"],
+      ["RL-PLGD006", "Rarlux Gold Security Key 32mm Long", "Padlock", "Gold", "Pcs", 7450, 7820, "5%"],
+      ["RL-PLGD007", "Rarlux Gold Security Key 38mm Short", "Padlock", "Gold", "Pcs", 8550, 8980, "5%"],
+      ["RL-PLGD008", "Rarlux Gold Security Key 38mm Long", "Padlock", "Gold", "Pcs", 8900, 9350, "5%"],
+      ["RL-PLGD009", "Rarlux Gold Security Key 50mm Short", "Padlock", "Gold", "Pcs", 13050, 13700, "5%"],
+      ["RL-PLGD010", "Rarlux Gold Security Key 50mm Long", "Padlock", "Gold", "Pcs", 14500, 15230, "5%"],
+      ["RL-PLMK001", "Rarlux Master Key 40mm 3pcs", "Padlock", "Master Key", "Pcs", 67100, 70460, "5%"],
+      ["RL-PLMK002", "Rarlux Master Key 40mm 4pcs", "Padlock", "Master Key", "Pcs", 83600, 87780, "5%"],
+      ["RL-PLMK003", "Rarlux Master Key 40mm 5pcs", "Padlock", "Master Key", "Pcs", 105700, 110990, "5%"],
+      ["RL-PLMK004", "Rarlux Master Key 50mm 3pcs", "Padlock", "Master Key", "Pcs", 80050, 84050, "5%"],
+      ["RL-PLMK005", "Rarlux Master Key 50mm 4pcs", "Padlock", "Master Key", "Pcs", 102250, 107360, "5%"],
+      ["RL-PLMK006", "Rarlux Master Key 50mm 5pcs", "Padlock", "Master Key", "Pcs", 124200, 130410, "5%"],
+      ["RL-PLNK001", "Rarlux Nickel Security Key 30mm Long", "Padlock", "Nickel", "Pcs", 9500, 9980, "5%"],
+      ["RL-PLNK002", "Rarlux Nickel Security Key 30mm Short", "Padlock", "Nickel", "Pcs", 8900, 9350, "5%"],
+      ["RL-PLNK003", "Rarlux Nickel Security Key 35mm Long", "Padlock", "Nickel", "Pcs", 10000, 10500, "5%"],
+      ["RL-PLNK004", "Rarlux Nickel Security Key 35mm Short", "Padlock", "Nickel", "Pcs", 9500, 9980, "5%"],
+      ["RL-PLNK005", "Rarlux Nickel Security Key 40mm Long", "Padlock", "Nickel", "Pcs", 13050, 13700, "5%"],
+      ["RL-PLNK006", "Rarlux Nickel Security Key 40mm Short", "Padlock", "Nickel", "Pcs", 12000, 12600, "5%"],
+      ["RL-PLNK007", "Rarlux Nickel Security Key 50mm Long", "Padlock", "Nickel", "Pcs", 16600, 17430, "5%"],
+      ["RL-PLNK008", "Rarlux Nickel Security Key 50mm Short", "Padlock", "Nickel", "Pcs", 15500, 16280, "5%"],
+      ["RL-PLNK009", "Rarlux Nickel Security Key 60mm Long", "Padlock", "Nickel", "Pcs", 20000, 21000, "5%"],
+      ["RL-PLNK010", "Rarlux Nickel Security Key 60mm Short", "Padlock", "Nickel", "Pcs", 18550, 19480, "5%"],
+      ["RL-PLNL001", "Rarlux Number Lock 30mm", "Padlock", "Number Lock", "Pcs", 7550, 7930, "5%"],
+      ["RL-PLNL002", "Rarlux Number Lock 35mm", "Padlock", "Number Lock", "Pcs", 8150, 8560, "5%"],
+      ["RL-PLNL003", "Rarlux Number Lock 40mm", "Padlock", "Number Lock", "Pcs", 10250, 10760, "5%"],
+      ["RL-PLSS001", "65mm Rarlux Solid Steel Pad Lock အဝိုင်းအတို", "Padlock", "Solid Steel", "Pcs", 113750, 119440, "5%"],
+      ["RL-PLSS002", "65mm Rarlux Solid Steel Pad Lock အဝိုင်းအရှည်", "Padlock", "Solid Steel", "Pcs", 117750, 123640, "5%"],
+      ["RL-PLSS003", "45mm Rarlux Solid Steel Pad Lock လေးထောင့်အတို", "Padlock", "Solid Steel", "Pcs", 85200, 89460, "5%"],
+      ["RL-PLSS004", "51mm Rarlux Solid Steel Pad Lock လေးထောင့်အတို", "Padlock", "Solid Steel", "Pcs", 90650, 95180, "5%"],
+      ["RL-PLSS005", "57mm Rarlux Solid Steel Pad Lock လေးထောင့်အတို", "Padlock", "Solid Steel", "Pcs", 98650, 103580, "5%"],
+      ["RL-PLSS006", "45mm Rarlux Solid Steel Pad Lock လေးထောင့်အရှည်", "Padlock", "Solid Steel", "Pcs", 87850, 92240, "5%"],
+      ["RL-PLSS007", "51mm Rarlux Solid Steel Pad Lock လေးထောင့်အရှည်", "Padlock", "Solid Steel", "Pcs", 96000, 100800, "5%"],
+      ["RL-PLSS008", "57mm Rarlux Solid Steel Pad Lock လေးထောင့်အရှည်", "Padlock", "Solid Steel", "Pcs", 104250, 109460, "5%"],
+      ["RL-PLWP001", "45 Rarlux ရေစိုခံCover သော့အတို", "Padlock", "Waterproof", "Pcs", 24850, 26090, "5%"],
+      ["RL-PLWP002", "50 Rarlux ရေစိုခံCover သော့အတို", "Padlock", "Waterproof", "Pcs", 30600, 32130, "5%"],
+      ["RL-PLWP003", "55 Rarlux ရေစိုခံCover သော့အတို", "Padlock", "Waterproof", "Pcs", 37650, 39530, "5%"],
+      ["RL-PLWP004", "65 Rarlux ရေစိုခံCover သော့အတို", "Padlock", "Waterproof", "Pcs", 44750, 46990, "5%"],
+      ["RL-PLWP005", "45 Rarlux ရေစိုခံCover သော့အရှည်", "Padlock", "Waterproof", "Pcs", 26600, 27930, "5%"],
+      ["RL-PLWP006", "50 Rarlux ရေစိုခံCover သော့အရှည်", "Padlock", "Waterproof", "Pcs", 32500, 34130, "5%"],
+      ["RL-PLWP007", "55 Rarlux ရေစိုခံCover သော့အရှည်", "Padlock", "Waterproof", "Pcs", 41850, 43940, "5%"],
+      ["RL-PLWP008", "65 Rarlux ရေစိုခံCover သော့အရှည်", "Padlock", "Waterproof", "Pcs", 49800, 52290, "5%"],
+      ["MM-PCDP001", "Mama Baby Diaper 2XL", "Personal Care", "Baby Diaper", "Pack", 6200, 6200, "0%"],
+      ["MM-PCDP002", "Mama Baby Diaper XL", "Personal Care", "Baby Diaper", "Pack", 6200, 6200, "0%"],
+      ["MM-PCDP003", "Mama Baby Diaper 3XL", "Personal Care", "Baby Diaper", "Pack", 6200, 6200, "0%"],
+      ["MM-PCDP004", "Mama Baby Diaper Large", "Personal Care", "Baby Diaper", "Pack", 6200, 6200, "0%"],
+      ["MM-PCDP005", "Mama Baby Diaper Medium", "Personal Care", "Baby Diaper", "Pack", 6200, 6200, "0%"],
+      ["MM-PCDP006", "Mama Baby Diaper Small", "Personal Care", "Baby Diaper", "Pack", 6200, 6200, "0%"],
+      ["OP-PCHW001", "One Plus Hand Wash Kiwi Apple (500ml)", "Personal Care", "Hand Wash", "Pcs", 4620, 4850, "5%"],
+      ["OP-PCHW002", "One Plus Hand Wash Kiwi Apple (1L Liquid)", "Personal Care", "Hand Wash", "L", 5600, 5880, "5%"],
+      ["OP-PCHW003", "One Plus Hand Wash Lavender (500ml)", "Personal Care", "Hand Wash", "Pcs", 4620, 4850, "5%"],
+      ["OP-PCHW004", "One Plus Hand Wash Lavender (1L Liquid)", "Personal Care", "Hand Wash", "L", 5600, 5880, "5%"],
+      ["OP-PCHW005", "One Plus Hand Wash Morning Garden (500ml)", "Personal Care", "Hand Wash", "Pcs", 4620, 4850, "5%"],
+      ["OP-PCHW006", "One Plus Hand Wash Morning Garden (1L Liquid)", "Personal Care", "Hand Wash", "L", 5600, 5880, "5%"],
+      ["BS-PCRZ001", "Bisu Chrome Platinum Blade", "Personal Care", "Razor", "Box", 20650, 21680, "5%"],
+      ["BS-PCRZ002", "Disposable Razor", "Personal Care", "Razor", "Pack", 11550, 12130, "5%"],
+      ["BS-PCRZ003", "Disposable Razor (MT)", "Personal Care", "Razor", "Pcs", 11550, 12130, "5%"],
+      ["BS-PCRZ004", "Bisu Triple Blade Shaver 5 ချောင်းပါ", "Personal Care", "Razor", "Pcs", 3500, 3680, "5%"],
+      ["BS-PCRZ005", "Triple Blade Shaver Card", "Personal Care", "Razor", "Pcs", 6450, 6770, "5%"],
+      ["LM-PCSK001", "Lone May Day Use 245mm Normal with Lavender (10Pcs)", "Personal Care", "Sanitary Napkin", "Pcs", 1920, 2020, "5%"],
+      ["LM-PCSK002", "Lone May Day Use 245mm Normal with Odorless (10Pcs)", "Personal Care", "Sanitary Napkin", "Pcs", 1820, 1910, "5%"],
+      ["LM-PCSK003", "Lone May Night Use 285mm Normal with Odorless (8Pcs)", "Personal Care", "Sanitary Napkin", "Pcs", 2040, 2140, "5%"],
+      ["VC-PCSK001", "V-Care Daily Use 160mm Ultra Thin Panty Liner (20pcs)", "Personal Care", "Sanitary Napkin", "Pcs", 4460, 4460, "0%"],
+      ["VC-PCSK002", "V-Care Daily Use 160mm Normal Panty Liner (20pcs)", "Personal Care", "Sanitary Napkin", "Pcs", 990, 990, "0%"],
+      ["VC-PCSK003", "V-Care Day Use 245mm Ultra Thin with Odorless (10pcs)", "Personal Care", "Sanitary Napkin", "Pcs", 2200, 2200, "0%"],
+      ["VC-PCSK004", "V-Care Day Use 245mm Ultra Thin with Zezawah (10pcs)", "Personal Care", "Sanitary Napkin", "Pcs", 2200, 2200, "0%"],
+      ["VC-PCSK005", "V-Care Day Use 245mm Normal with Odorless (10pcs)", "Personal Care", "Sanitary Napkin", "Pcs", 2420, 2420, "0%"],
+      ["VC-PCSK006", "V-Care Day Use 245mm Normal with Gandamar (10pcs)", "Personal Care", "Sanitary Napkin", "Pcs", 2530, 2530, "0%"],
+      ["VC-PCSK007", "V-Care Night Use 290mm Ultra Thin with Odorless (8pcs)", "Personal Care", "Sanitary Napkin", "Pcs", 2200, 2200, "0%"],
+      ["VC-PCSK008", "V-Care Night Use 290mm Normal with Odorless (8pcs)", "Personal Care", "Sanitary Napkin", "Pcs", 2800, 2800, "0%"],
+      ["VC-PCSK009", "V-Care Promotion Pack", "Personal Care", "Sanitary Napkin", "Pcs", 3520, 3520, "0%"],
+      ["MR-PCSP001", "Mora Shampoo 250mL Aloe Vera", "Personal Care", "Shampoo", "Pcs", 4200, 4410, "5%"],
+      ["MR-PCSP002", "Mora Shampoo 250mL Green Tea", "Personal Care", "Shampoo", "Pcs", 4200, 4410, "5%"],
+      ["MR-PCSP003", "Mora Shampoo 250mL Mint Menthol", "Personal Care", "Shampoo", "Pcs", 4200, 4410, "5%"],
+      ["MR-PCSP004", "Mora Shampoo 400mL Aloe Vera", "Personal Care", "Shampoo", "Pcs", 6800, 7140, "5%"],
+      ["MR-PCSP005", "Mora Shampoo 400mL Green Tea", "Personal Care", "Shampoo", "Pcs", 6800, 7140, "5%"],
+      ["MR-PCSP006", "Mora Shampoo 400mL Mint Menthol", "Personal Care", "Shampoo", "Pcs", 6800, 7140, "5%"],
+      ["MR-PCSC001", "MORA Hokkaido Shower Cream 300ml", "Personal Care", "Shower Cream", "Pcs", 5800, 6090, "5%"],
+      ["MR-PCSC002", "MORA Hokkaido Shower Cream 500ml", "Personal Care", "Shower Cream", "Pcs", 9850, 10340, "5%"],
+      ["MR-PCSC003", "MORA Hokkaido Shower Cream 800ml", "Personal Care", "Shower Cream", "Pcs", 16150, 16960, "5%"],
+      ["MR-PCSC004", "MORA Hokkaido Shower Cream (1L Liquid)", "Personal Care", "Shower Cream", "L", 13850, 14540, "5%"],
+      ["MR-PCSC005", "MORA Sakura Shower Cream 300ml", "Personal Care", "Shower Cream", "Pcs", 5800, 6090, "5%"],
+      ["MR-PCSC006", "MORA Sakura Shower Cream 500ml", "Personal Care", "Shower Cream", "Pcs", 9850, 10340, "5%"],
+      ["MR-PCSC007", "MORA Sakura Shower Cream 800ml", "Personal Care", "Shower Cream", "Pcs", 16150, 16960, "5%"],
+      ["MR-PCSC008", "MORA Sakura Shower Cream (1L Liquid)", "Personal Care", "Shower Cream", "L", 13850, 14540, "5%"],
+      ["OP-PCSC001", "One Plus Shower Cream Sakura 150ml Pouch (Extra 80ml)", "Personal Care", "Shower Cream", "Pcs", 3250, 3410, "5%"],
+      ["PF-PCTB002", "Pro-Fi Toothbrush E-626", "Personal Care", "Toothbrush", "Pcs", 2730, 2730, "0%"],
+      ["PF-PCTB003", "Pro-Fi Toothbrush A-101", "Personal Care", "Toothbrush", "Pcs", 4850, 4850, "0%"],
+      ["PF-PCTB004", "Pro-Fi Toothbrush A-102", "Personal Care", "Toothbrush", "Pcs", 2600, 2600, "0%"],
+      ["PF-PCTB005", "Pro-Fi Toothbrush Card Lidded", "Personal Care", "Toothbrush", "Pcs", 1030, 1030, "0%"],
+      ["PF-PCTB006", "Pro-Fi Toothbrush Card Unlidded", "Personal Care", "Toothbrush", "Pcs", 850, 850, "0%"],
+      ["PF-PCTB007", "Pro-Fi Toothbrush L-07 Color", "Personal Care", "Toothbrush", "Box", 7900, 7900, "0%"],
+      ["PF-PCTB008", "Pro-Fi Toothbrush L-05 Color (MT)", "Personal Care", "Toothbrush", "Pcs", 54650, 54650, "0%"],
+      ["PF-PCTB009", "Pro-Fi Toothbrush L-05 Color", "Personal Care", "Toothbrush", "Box", 54650, 54650, "0%"],
+      ["PF-PCTB010", "Pro-Fi Toothbrush A-105 Plantinum", "Personal Care", "Toothbrush", "Pcs", 2110, 2110, "0%"],
+      ["PF-PCTB011", "Pro-Fi Toothbrush A-106 Plantinum", "Personal Care", "Toothbrush", "Pcs", 2110, 2110, "0%"],
+      ["PF-PCTB012", "Pro-Fi Toothbrush A-107 Plantinum", "Personal Care", "Toothbrush", "Pcs", 2110, 2110, "0%"],
+      ["PF-PCTB013", "Pro-Fi Toothbrush Family Series L-05", "Personal Care", "Toothbrush", "Box", 7250, 7250, "0%"],
+      ["PF-PCTB014", "Pro-Fi Toothbrush Box-15 with Lidded", "Personal Care", "Toothbrush", "Pcs", 1030, 1030, "0%"],
+      ["PF-PCTB015", "Pro-Fi Toothbrush Electric Toni-115", "Personal Care", "Toothbrush", "Pcs", 10500, 10500, "0%"],
+      ["PF-PCTB016", "Pro-Fi Toothbrush E525", "Personal Care", "Toothbrush", "Pcs", 3200, 3200, "0%"],
+      ["PF-PCTB017", "Profi Toothbrush 566", "Personal Care", "Toothbrush", "Pcs", 3080, 3080, "0%"],
+      ["PF-PCTB018", "Profi Toothbrush 660", "Personal Care", "Toothbrush", "Pcs", 3080, 3080, "0%"],
+      ["PF-PCTB019", "Pro-Fi Toothbrush A-101 Damage", "Personal Care", "Toothbrush", "Pcs", 4850, 4850, "0%"],
+      ["PF-PCTB020", "Pro-Fi Toothbrush Card Unlidded (Promo)", "Personal Care", "Toothbrush", "Box", 15200, 15200, "0%"],
+      ["PF-PCTB021", "Pro-Fi Toothbrush A-105 (Box)", "Personal Care", "Toothbrush", "Pcs", 1740, 1740, "0%"],
+      ["PF-PCTB022", "Pro-Fi Toothbrush A-106 (Box)", "Personal Care", "Toothbrush", "Pcs", 1740, 1740, "0%"],
+      ["PF-PCTB023", "Pro-Fi Toothbrush A-107 (Box)", "Personal Care", "Toothbrush", "Pcs", 1740, 1740, "0%"],
+      ["PF-PCTB024", "Pro-Fi Toothbrush A-101 (Box)", "Personal Care", "Toothbrush", "Pcs", 3970, 3970, "0%"],
+      ["PF-PCTB025", "Pro-Fi Toothbrush A-102 (Box)", "Personal Care", "Toothbrush", "Pcs", 2110, 2110, "0%"],
+      ["PF-PCTB026", "Pro-Fi Toothbrush Unlidded (Box)", "Personal Care", "Toothbrush", "Pcs", 850, 850, "0%"],
+      ["PF-PCTB027", "Pro-Fi Toothbrush 660 (Promo)", "Personal Care", "Toothbrush", "Pcs", 2490, 2490, "0%"],
+      ["PF-PCTB028", "Pro-Fi Toothbrush 659 (Promo)", "Personal Care", "Toothbrush", "Pcs", 2490, 2490, "0%"],
+      ["PF-PCTB029", "Pro-Fi Toothbrush 665 (Promo)", "Personal Care", "Toothbrush", "Pcs", 2490, 2490, "0%"],
+      ["PF-PCTB030", "Pro-Fi Toothbrush 657 (Promo)", "Personal Care", "Toothbrush", "Pcs", 2490, 2490, "0%"],
+      ["PF-PCTB031", "Pro-Fi Toothbrush Card Child Unlidded", "Personal Care", "Toothbrush", "Pcs", 850, 850, "0%"],
+      ["PF-PCTB032", "Pro-Fi Toothbrush Card Child Lidded", "Personal Care", "Toothbrush", "Pcs", 900, 900, "0%"],
+      ["PF-PCTB033", "Pro-Fi Toothbrush Carton Series-657", "Personal Care", "Toothbrush", "Pcs", 3080, 3080, "0%"],
+      ["PF-PCTB034", "Pro-Fi Toothbrush Carton Series-659", "Personal Care", "Toothbrush", "Pcs", 3080, 3080, "0%"],
+      ["PF-PCTB035", "Pro-Fi Toothbrush Carton Series-665", "Personal Care", "Toothbrush", "Pcs", 3080, 3080, "0%"],
+      ["PF-PCTB036", "Pro-Fi Toothbrush with Tongue Cleaner Series-201", "Personal Care", "Toothbrush", "Pcs", 1450, 1450, "0%"],
+      ["PF-PCTB037", "Pro-Fi Toothbrush with Tongue Cleaner Series-202", "Personal Care", "Toothbrush", "Pcs", 1450, 1450, "0%"],
+      ["PF-PCTB038", "Pro-Fi Toothbrush with Tongue Cleaner Series-204", "Personal Care", "Toothbrush", "Pcs", 1450, 1450, "0%"],
+      ["PF-PCTB039", "Pro-Fi Toothbrush with Tongue Cleaner Series-205", "Personal Care", "Toothbrush", "Pcs", 1450, 1450, "0%"],
+      ["PF-PCTB040", "Profi Kid Series 201 (Box)", "Personal Care", "Toothbrush", "Pcs", 1200, 1200, "0%"],
+      ["PF-PCTB041", "Profi Kid Series 202 (Box)", "Personal Care", "Toothbrush", "Pcs", 1200, 1200, "0%"],
+      ["PF-PCTB042", "Profi Kid Series 205 (Box)", "Personal Care", "Toothbrush", "Pcs", 1200, 1200, "0%"],
+      ["OP-PCWT001", "One Plus Wet Tissue", "Personal Care", "Wet Tissue", "Pcs", 3100, 3400, "10%"],
+      ["OP-PCWT002", "One Plus Wet Tissue with Orchid Fragrance", "Personal Care", "Wet Tissue", "Pcs", 3100, 3400, "10%"],
+      ["PC-PCWT001", "Pco Wet Tissue", "Personal Care", "Wet Tissue", "Pcs", 1800, 2000, "11%"],
+      ["OP-STPP001", "One Plus A4 Paper 70g", "Stationery & Tape", "Paper", "Pack", 17050, 17900, "5%"],
+      ["RD-STKK001", "Rado ကတ်ကြေး အစွပ်ပါ", "Stationery & Tape", "ကတ်ကြေး", "Pcs", 3950, 4150, "5%"],
+      ["RD-STKK002", "Rado အစုံသုံးကတ်ကြေး", "Stationery & Tape", "ကတ်ကြေး", "Pcs", 3500, 3680, "5%"],
+      ["RD-STCD01", "Rado ချိုးဓါးကတ် (5 Blades)", "Stationery & Tape", "ချိုးဓါး", "Pcs", 4650, 4880, "5%"],
+      ["RD-STCD02", "Rado ချိုးဓါးကတ်", "Stationery & Tape", "ချိုးဓါး", "doz", 13750, 14440, "5%"],
+      ["RD-TPAT001", "Rado Aluminium Tape Small Roll", "Stationery & Tape", "Aluminium Tape", "doz", 15150, 15910, "5%"],
+      ["RD-TPCT001", "Rado မိုးကာတိတ် Green", "Stationery & Tape", "Cloth Duct Tape", "Pcs", 3700, 3890, "5%"],
+      ["RD-TPCT002", "Rado မိုးကာတိတ် Red", "Stationery & Tape", "Cloth Duct Tape", "Pcs", 3700, 3890, "5%"],
+      ["RD-TPCT003", "Rado မိုးကာတိတ် Yellow", "Stationery & Tape", "Cloth Duct Tape", "Pcs", 3700, 3890, "5%"],
+      ["RD-TPCT004", "Rado မိုးကာတိတ် Blue", "Stationery & Tape", "Cloth Duct Tape", "Pcs", 3700, 3890, "5%"],
+      ["RD-TPCT005", "Rado မိုးကာတိတ် Gray", "Stationery & Tape", "Cloth Duct Tape", "Pcs", 3700, 3890, "5%"],
+      ["RD-TPCT006", "Rado မိုးကာတိတ် Black", "Stationery & Tape", "Cloth Duct Tape", "Pcs", 3700, 3890, "5%"],
+      ["RD-TPDT001", "Rado Double Tape 0.5\" Black", "Stationery & Tape", "Double Tape", "Pcs", 2180, 2290, "5%"],
+      ["RD-TPDT002", "Rado Double Tape 1\" Black", "Stationery & Tape", "Double Tape", "Pcs", 3080, 3230, "5%"],
+      ["RD-TPDT003", "Rado Double Tape 0.5\" White", "Stationery & Tape", "Double Tape", "Pcs", 2780, 2920, "5%"],
+      ["RD-TPDT004", "Rado Double Tape 1\" White", "Stationery & Tape", "Double Tape", "Pcs", 3950, 4150, "5%"],
+      ["RD-TPDT005", "Rado Double Tape 1\" Black (12pcs)", "Stationery & Tape", "Double Tape", "doz", 11750, 12340, "5%"],
+      ["RD-TPMK001", "Rado စက္ကူတိတ် White 0.5\"", "Stationery & Tape", "Masking Tape", "Pcs", 1090, 1090, "0%"],
+      ["RD-TPMK002", "Rado စက္ကူတိတ် White 1\"", "Stationery & Tape", "Masking Tape", "Pcs", 1760, 1760, "0%"],
+      ["RD-TPMK003", "Rado စက္ကူတိတ် White 2\"", "Stationery & Tape", "Masking Tape", "Pcs", 3320, 3320, "0%"],
+      ["RD-TPPT001", "Rado Packing Tape Clear 100YD", "Stationery & Tape", "Packing Tape", "Pcs", 1760, 1850, "5%"],
+      ["RD-TPPT002", "Rado Packing Tape Clear 300YD", "Stationery & Tape", "Packing Tape", "Pcs", 6400, 6720, "5%"],
+      ["RD-TPPT003", "Rado Packing Tape Clear 500YD", "Stationery & Tape", "Packing Tape", "Pcs", 12100, 12710, "5%"],
+      ["RD-TPPT004", "Rado Packing Tape Yellow 100YD", "Stationery & Tape", "Packing Tape", "Pcs", 1760, 1850, "5%"],
+      ["RD-TPPT005", "Rado Packing Tape Yellow 300YD", "Stationery & Tape", "Packing Tape", "Pcs", 6400, 6720, "5%"],
+      ["RD-TPPT006", "Rado Packing Tape Yellow 500YD", "Stationery & Tape", "Packing Tape", "Pcs", 12100, 12710, "5%"],
+      ["RD-TPPT007", "Rado Packing Tape Clear Color 100YD 1\"", "Stationery & Tape", "Packing Tape", "Pcs", 880, 920, "5%"],
+      ["RD-TPPT008", "Rado Packing Tape Clear Color 300YD 1\"", "Stationery & Tape", "Packing Tape", "Pcs", 3200, 3360, "5%"],
+      ["RD-TPPT009", "Rado Packing Tape Clear Color 500YD 1\"", "Stationery & Tape", "Packing Tape", "Pcs", 6050, 6350, "5%"]
+    ];
+
+    /* ========================================================================
+       APP STATE & STORAGE KEYS
+       ======================================================================== */
+    const STORAGE_KEY = "mss_price_list_items_v1";
+    const CART_KEY = "mss_price_list_cart_v1";
+    const NOTEPAD_KEY = "mss_price_list_notepad_v1";
+    const SYNC_ROOM_KEY = "mss_price_list_sync_room_v1";
+    const CUSTOM_FB_KEY = "mss_price_list_fb_config_v1";
+
+    let items = [];
+    let cart = {};
+    let noteRows = [];
+    let noteDropdownCloseTimer = null;
+    let selectedCategory = "All";
+    let selectedGroup = "All";
+    let searchQuery = "";
+
+    /* ========================================================================
+       FIREBASE REAL-TIME MULTI-DEVICE SYNC
+       ======================================================================== */
+    let db = null;
+    let authUser = null;
+    let activeRoomId = "";
+    let unsubscribeSnapshot = null;
+    let isApplyingRemote = false;
+    let pushDebounceTimer = null;
+
+    const appId = typeof __app_id !== "undefined" ? __app_id : "mss-price-list-app";
+
+    function sanitizeRoomId(raw) {
+      return String(raw || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, "-")
+        .replace(/-+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
+
+    function resolveFirebaseConfig() {
+      if (typeof __firebase_config !== "undefined" && __firebase_config) {
+        return JSON.parse(__firebase_config);
+      }
+      if (EMBEDDED_FIREBASE_CONFIG) {
+        return EMBEDDED_FIREBASE_CONFIG;
+      }
+      const saved = localStorage.getItem(CUSTOM_FB_KEY);
+      if (saved) {
+        try {
+          return JSON.parse(saved);
+        } catch (e) {
+          return null;
+        }
+      }
+      return null;
+    }
+
+    async function initCloudSync() {
+      try {
+        const firebaseConfig = resolveFirebaseConfig();
+        if (!firebaseConfig || !firebaseConfig.apiKey) {
+          updateSyncUI(false, "Local Mode (Cloud Sync သုံးလိုပါက Firebase Config ထည့်ပါ)");
+          return;
+        }
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          authUser = user;
+          if (user && activeRoomId) {
+            subscribeToRoom(activeRoomId);
+          }
+        });
+      } catch (err) {
+        console.error("Firebase init error:", err);
+        updateSyncUI(false, "Cloud ချိတ်ဆက်မှု အဆင်မပြေပါ (Offline Mode)");
+      }
+    }
+
+    window.openFirebaseModal = function () {
+      const saved = localStorage.getItem(CUSTOM_FB_KEY) || "";
+      document.getElementById("firebaseConfigInput").value = saved;
+      document.getElementById("firebaseModal").classList.add("open");
+    };
+
+    window.closeFirebaseModal = function () {
+      document.getElementById("firebaseModal").classList.remove("open");
+    };
+
+    window.saveCustomFirebaseConfig = function () {
+      const raw = document.getElementById("firebaseConfigInput").value.trim();
+      if (!raw) {
+        localStorage.removeItem(CUSTOM_FB_KEY);
+        closeFirebaseModal();
+        showToast("Firebase Config ဖယ်ရှားပြီးပါပြီ");
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.apiKey || !parsed.projectId) {
+          showToast("apiKey နှင့် projectId ပါဝင်ရပါမည်");
+          return;
+        }
+        localStorage.setItem(CUSTOM_FB_KEY, JSON.stringify(parsed));
+        closeFirebaseModal();
+        showToast("Firebase Config သိမ်းပြီးပါပြီ — ပြန်စတင်နေသည်...");
+        setTimeout(() => location.reload(), 600);
+      } catch (e) {
+        showToast("JSON Format မှားယွင်းနေပါသည်");
+      }
+    };
+
+    function updateSyncUI(connected, detailMsg) {
+      const pill = document.getElementById("headerSyncPill");
+      const label = document.getElementById("headerSyncLabel");
+      const detail = document.getElementById("syncDetailText");
+      const discBtn = document.getElementById("btnDisconnectSync");
+
+      if (connected && activeRoomId) {
+        pill.classList.add("online");
+        label.textContent = `Sync: ${activeRoomId}`;
+        detail.textContent = detailMsg || `ချိတ်ဆက်ပြီး • Room: "${activeRoomId}"`;
+        discBtn.style.display = "inline-block";
+      } else {
+        pill.classList.remove("online");
+        label.textContent = "Local Only";
+        detail.textContent = detailMsg || "မချိတ်ဆက်ရသေးပါ (စက်ထဲတွင်သာ သိမ်းထားသည်)";
+        discBtn.style.display = "none";
+      }
+    }
+
+    function subscribeToRoom(roomId) {
+      if (!db || !authUser || !roomId) return;
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+
+      const docRef = doc(db, "artifacts", appId, "public", "data", "mss_rooms", roomId);
+      updateSyncUI(true, `ချိတ်ဆက်နေသည်... (${roomId})`);
+
+      unsubscribeSnapshot = onSnapshot(docRef, (snap) => {
+        if (!snap.exists()) {
+          pushStateToCloud(true);
+          updateSyncUI(true, `ချိတ်ဆက်ပြီး (Room အသစ်) • "${roomId}"`);
+          return;
+        }
+
+        const data = snap.data();
+        isApplyingRemote = true;
+        try {
+          if (Array.isArray(data.items) && data.items.length > 0) {
+            items = data.items;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+            renderCategoryPills();
+            renderGroupPills();
+            renderItems();
+          }
+          if (Array.isArray(data.noteRows)) {
+            noteRows = data.noteRows.length > 0
+              ? data.noteRows.map(r => ({
+                  name: r.name || "",
+                  shop: r.shop || "",
+                  phone: normalizePhonePrefix(r.phone || "09-"),
+                  address: r.address || "",
+                  item: r.item || "",
+                  qty: r.qty || "",
+                  remark: r.remark || ""
+                }))
+              : [createEmptyNoteRow()];
+            localStorage.setItem(NOTEPAD_KEY, JSON.stringify(noteRows));
+            renderNotepad();
+          }
+          updateSyncUI(true, `Live Sync ဖြစ်နေပါသည် • Room: "${roomId}"`);
+        } finally {
+          isApplyingRemote = false;
+        }
+      }, (err) => {
+        console.error("Snapshot error:", err);
+        updateSyncUI(false, "Sync ပြတ်တောက်သွားပါသည် (Offline ဆက်သုံးနိုင်သည်)");
+      });
+    }
+
+    function pushStateToCloud(immediate = false) {
+      if (isApplyingRemote || !db || !authUser || !activeRoomId) return;
+      clearTimeout(pushDebounceTimer);
+
+      const writeFn = async () => {
+        try {
+          const docRef = doc(db, "artifacts", appId, "public", "data", "mss_rooms", activeRoomId);
+          await setDoc(docRef, {
+            items,
+            noteRows,
+            updatedAt: Date.now()
+          }, { merge: true });
+        } catch (err) {
+          console.error("Cloud write error:", err);
+        }
+      };
+
+      if (immediate) {
+        writeFn();
+      } else {
+        pushDebounceTimer = setTimeout(writeFn, 450);
+      }
+    }
+
+    window.connectSyncRoom = function () {
+      const input = document.getElementById("syncRoomInput");
+      const clean = sanitizeRoomId(input.value);
+      if (!clean) {
+        showToast("Room Code တစ်ခု ရိုက်ထည့်ပါ (ဥပမာ: mss-01)");
+        return;
+      }
+      input.value = clean;
+      activeRoomId = clean;
+      localStorage.setItem(SYNC_ROOM_KEY, clean);
+
+      if (authUser && db) {
+        subscribeToRoom(clean);
+        showToast(`Room "${clean}" နှင့် ချိတ်ဆက်လိုက်ပါပြီ`);
+      } else {
+        updateSyncUI(true, `Room "${clean}" သိမ်းပြီး (Firebase ချိတ်ဆက်ပြီးပါက Sync ဖြစ်မည်)`);
+      }
+    };
+
+    window.disconnectSyncRoom = function () {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+      activeRoomId = "";
+      localStorage.removeItem(SYNC_ROOM_KEY);
+      document.getElementById("syncRoomInput").value = "";
+      updateSyncUI(false);
+      showToast("Cloud Sync ဖြုတ်လိုက်ပါပြီ");
+    };
+
+    window.shareAppLink = async function () {
+      const urlObj = new URL(window.location.href);
+      if (activeRoomId) {
+        urlObj.searchParams.set("room", activeRoomId);
+      }
+      const shareUrl = urlObj.toString();
+      const shareText = activeRoomId
+        ? `📋 MSS Price List App\n🔗 Link: ${shareUrl}\n☁️ Sync Room Code: ${activeRoomId}`
+        : `📋 MSS Price List App\n🔗 Link: ${shareUrl}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "MSS Price List",
+            text: shareText,
+            url: shareUrl
+          });
+          return;
+        } catch (err) {
+          // Fallback to clipboard copy
+        }
+      }
+
+      const ta = document.createElement("textarea");
+      ta.value = shareText;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(activeRoomId
+          ? `App Link နှင့် Room (${activeRoomId}) Copy ကူးပြီးပါပြီ`
+          : "App Link Copy ကူးပြီးပါပြီ (iPhone Safari တွင် ဖွင့်ပါ)");
+      } catch (e) {
+        showToast("Link Copy ကူးမရပါ");
+      }
+      document.body.removeChild(ta);
+    };
+
+    /* ========================================================================
+       INITIALIZATION & DATA MAPPING
+       ======================================================================== */
+    function buildDefaultDataset() {
+      return RAW_DEFAULT_ITEMS.map((row, index) => ({
+        id: "item_" + (index + 1) + "_" + row[0],
+        code: row[0],
+        name: row[1],
+        category: row[2],
+        group: row[3],
+        uom: row[4],
+        oldPrice: Number(row[5]),
+        newPrice: Number(row[6]),
+        pct: row[7]
+      }));
+    }
+
+    function loadState() {
+      try {
+        const savedItems = localStorage.getItem(STORAGE_KEY);
+        if (savedItems) {
+          const parsed = JSON.parse(savedItems);
+          items = Array.isArray(parsed) && parsed.length > 0 ? parsed : buildDefaultDataset();
+        } else {
+          items = buildDefaultDataset();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        }
+
+        const savedCart = localStorage.getItem(CART_KEY);
+        if (savedCart) {
+          cart = JSON.parse(savedCart) || {};
+        }
+
+        const savedNotes = localStorage.getItem(NOTEPAD_KEY);
+        if (savedNotes) {
+          const parsedNotes = JSON.parse(savedNotes);
+          noteRows = Array.isArray(parsedNotes) && parsedNotes.length > 0
+            ? parsedNotes.map(r => ({
+                name: r.name || "",
+                shop: r.shop || "",
+                phone: normalizePhonePrefix(r.phone || "09-"),
+                address: r.address || "",
+                item: r.item || "",
+                qty: r.qty || "",
+                remark: r.remark || ""
+              }))
+            : [createEmptyNoteRow()];
+        } else {
+          noteRows = [createEmptyNoteRow()];
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const urlRoom = sanitizeRoomId(params.get("room"));
+        const savedRoom = sanitizeRoomId(localStorage.getItem(SYNC_ROOM_KEY));
+        activeRoomId = urlRoom || savedRoom || "";
+        if (activeRoomId) {
+          localStorage.setItem(SYNC_ROOM_KEY, activeRoomId);
+          document.getElementById("syncRoomInput").value = activeRoomId;
+        }
+      } catch (err) {
+        console.error("Storage load error:", err);
+        items = buildDefaultDataset();
+        cart = {};
+        noteRows = [createEmptyNoteRow()];
+      }
+    }
+
+    function saveItemsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        pushStateToCloud(true);
+      } catch (err) {
+        showToast("Storage ပြည့်နေပါသည် (Backup ထုတ်ထားပါ)");
+      }
+    }
+
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      } catch (err) {
+        console.error("Cart save error:", err);
+      }
+    }
+
+    /* ========================================================================
+       FORMATTING & HELPERS
+       ======================================================================== */
+    function formatMMK(num) {
+      return Number(num || 0).toLocaleString("en-US", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 1
+      });
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+      }, 2400);
+    }
+
+    /* ========================================================================
+       FILTERING & RENDERING CATALOG
+       ======================================================================== */
+    function renderCategoryPills() {
+      const container = document.getElementById("categoryPills");
+      const categories = ["All", ...new Set(items.map(i => i.category))];
+      if (!categories.includes(selectedCategory)) {
+        selectedCategory = "All";
+      }
+
+      container.innerHTML = categories.map(cat => {
+        const activeClass = cat === selectedCategory ? "active" : "";
+        return `<button type="button" class="cat-pill ${activeClass}" onclick="selectCategory('${escapeHTML(cat)}')">${escapeHTML(cat)}</button>`;
+      }).join("");
+    }
+
+    function renderGroupPills() {
+      const container = document.getElementById("groupPills");
+      const baseList = selectedCategory === "All"
+        ? items
+        : items.filter(i => i.category === selectedCategory);
+
+      const groups = ["All", ...new Set(baseList.map(i => i.group))];
+      if (!groups.includes(selectedGroup)) {
+        selectedGroup = "All";
+      }
+
+      container.innerHTML = groups.map(grp => {
+        const activeClass = grp === selectedGroup ? "active" : "";
+        const label = grp === "All" ? "အုပ်စုအားလုံး (All Groups)" : grp;
+        return `<button type="button" class="group-pill ${activeClass}" onclick="selectGroup('${escapeHTML(grp)}')">${escapeHTML(label)}</button>`;
+      }).join("");
+    }
+
+    window.selectCategory = function (cat) {
+      selectedCategory = cat;
+      selectedGroup = "All";
+      renderCategoryPills();
+      renderGroupPills();
+      renderItems();
+    };
+
+    window.selectGroup = function (grp) {
+      selectedGroup = grp;
+      renderGroupPills();
+      renderItems();
+    };
+
+    window.clearSearch = function () {
+      const input = document.getElementById("searchInput");
+      input.value = "";
+      searchQuery = "";
+      document.getElementById("clearSearchBtn").classList.remove("visible");
+      renderItems();
+      input.focus();
+    };
+
+    function getFilteredItems() {
+      const q = searchQuery.trim().toLowerCase();
+      return items.filter(item => {
+        const matchCat = selectedCategory === "All" || item.category === selectedCategory;
+        const matchGrp = selectedGroup === "All" || item.group === selectedGroup;
+        if (!matchCat || !matchGrp) return false;
+        if (!q) return true;
+
+        return (
+          item.name.toLowerCase().includes(q) ||
+          item.code.toLowerCase().includes(q) ||
+          item.group.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderItems() {
+      const listEl = document.getElementById("itemsList");
+      const filtered = getFilteredItems();
+
+      document.getElementById("totalBadge").textContent = `${items.length} Items`;
+      document.getElementById("filterSummaryText").textContent = `ပြသထားသော ပစ္စည်း: ${filtered.length} မျိုး`;
+      document.getElementById("activeFilterTag").textContent =
+        selectedGroup !== "All" ? `${selectedCategory} › ${selectedGroup}` : selectedCategory;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:2rem; margin-bottom:8px;">🔍</div>
+            <div style="font-weight:700; color:#334155; margin-bottom:4px;">ရှာဖွေသော ပစ္စည်း မတွေ့ပါ</div>
+            <div style="font-size:0.82rem;">အမည် သို့မဟုတ် Code ပြောင်း၍ ထပ်ရှာကြည့်ပါ</div>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const hasPriceChange = item.newPrice !== item.oldPrice;
+        const pctClean = String(item.pct || "0%").replace(/^\+/, "");
+        const isUp = pctClean !== "0%" && pctClean !== "0";
+        const inCartQty = cart[item.id] || 0;
+
+        return `
+          <article class="item-card">
+            <div class="card-top">
+              <div class="item-info">
+                <div class="item-name">${escapeHTML(item.name)}</div>
+                <div class="item-tags">
+                  <span class="code-tag">${escapeHTML(item.code)}</span>
+                  <span class="group-tag">${escapeHTML(item.group)}</span>
+                  <span class="uom-tag">• ${escapeHTML(item.uom)}</span>
+                </div>
+              </div>
+              <div class="price-block">
+                <div class="new-price">${formatMMK(item.newPrice)} <span>MMK</span></div>
+                ${hasPriceChange ? `<div class="old-price">${formatMMK(item.oldPrice)}</div>` : ""}
+                <span class="pct-badge ${isUp ? "pct-up" : "pct-same"}">
+                  ${isUp ? "+" + escapeHTML(pctClean) : "0%"}
+                </span>
+              </div>
+            </div>
+            <div class="card-bottom">
+              <span class="date-hint">MSS Sale (05.12.2026)</span>
+              <div class="card-actions">
+                <button type="button" class="btn-edit" onclick="openItemModal('${item.id}')">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                  ပြင်ရန်
+                </button>
+                <button type="button" class="btn-add-cart ${inCartQty > 0 ? "in-cart" : ""}" onclick="addToCart('${item.id}')">
+                  ${inCartQty > 0 ? `✓ ထည့်ပြီး (${inCartQty})` : `+ Order ထည့်`}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* ========================================================================
+       QUICK ORDER / CART CALCULATOR
+       ======================================================================== */
+    window.addToCart = function (itemId) {
+      cart[itemId] = (cart[itemId] || 0) + 1;
+      saveCartToStorage();
+      updateCartBadge();
+      renderItems();
+      const item = items.find(i => i.id === itemId);
+      if (item) {
+        showToast(`"${item.name}" ထည့်လိုက်ပါပြီ (${cart[itemId]})`);
+      }
+    };
+
+    window.changeCartQty = function (itemId, delta) {
+      const next = (cart[itemId] || 0) + delta;
+      if (next <= 0) {
+        delete cart[itemId];
+      } else {
+        cart[itemId] = next;
+      }
+      saveCartToStorage();
+      updateCartBadge();
+      renderCart();
+      renderItems();
+    };
+
+    window.clearCart = function () {
+      cart = {};
+      saveCartToStorage();
+      updateCartBadge();
+      renderCart();
+      renderItems();
+      showToast("Order စာရင်း ရှင်းလင်းပြီးပါပြီ");
+    };
+
+    function updateCartBadge() {
+      const totalQty = Object.values(cart).reduce((sum, q) => sum + q, 0);
+      const badge = document.getElementById("cartNavBadge");
+      badge.textContent = totalQty;
+      if (totalQty > 0) {
+        badge.classList.add("visible");
+      } else {
+        badge.classList.remove("visible");
+      }
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItemsList");
+      const entries = Object.entries(cart)
+        .map(([id, qty]) => ({ item: items.find(i => i.id === id), qty }))
+        .filter(e => e.item);
+
+      let grandTotal = 0;
+      entries.forEach(e => {
+        grandTotal += e.item.newPrice * e.qty;
+      });
+
+      document.getElementById("cartTotalAmount").textContent = `${formatMMK(grandTotal)} MMK`;
+
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:2.2rem; margin-bottom:8px;">🛒</div>
+            <div style="font-weight:700; color:#334155; margin-bottom:4px;">Order စာရင်းထဲ ပစ္စည်းမရှိသေးပါ</div>
+            <div style="font-size:0.82rem;">Price List ထဲမှ "+ Order ထည့်" ခလုတ်ကိုနှိပ်ပြီး ဈေးတွက်နိုင်ပါသည်</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = entries.map(({ item, qty }) => {
+        const lineTotal = item.newPrice * qty;
+        return `
+          <div class="cart-item">
+            <div style="flex:1; min-width:0;">
+              <div style="font-weight:700; font-size:0.9rem; color:#0F172A;">${escapeHTML(item.name)}</div>
+              <div style="font-size:0.76rem; color:#64748B; margin-top:2px;">
+                ${escapeHTML(item.code)} • ${formatMMK(item.newPrice)} × ${qty} ${escapeHTML(item.uom)} =
+                <strong style="color:#059669;">${formatMMK(lineTotal)} MMK</strong>
+              </div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="changeCartQty('${item.id}', -1)">−</button>
+              <span class="qty-val">${qty}</span>
+              <button type="button" class="qty-btn" onclick="changeCartQty('${item.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.copyOrderToClipboard = function () {
+      const entries = Object.entries(cart)
+        .map(([id, qty]) => ({ item: items.find(i => i.id === id), qty }))
+        .filter(e => e.item);
+
+      if (entries.length === 0) {
+        showToast("Copy ကူးရန် Order စာရင်း မရှိသေးပါ");
+        return;
+      }
+
+      let grandTotal = 0;
+      const lines = ["📋 MSS Order စာရင်း (05.12.2026 Price)", "--------------------------------"];
+      entries.forEach(({ item, qty }, idx) => {
+        const sub = item.newPrice * qty;
+        grandTotal += sub;
+        lines.push(`${idx + 1}. ${item.name} (${item.code})`);
+        lines.push(`   ${qty} ${item.uom} × ${formatMMK(item.newPrice)} = ${formatMMK(sub)} MMK`);
+      });
+      lines.push("--------------------------------");
+      lines.push(`💰 စုစုပေါင်း: ${formatMMK(grandTotal)} MMK`);
+
+      const text = lines.join("\n");
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Order စာရင်း Copy ကူးပြီးပါပြီ (Viber/Messenger တွင် Paste ချနိုင်ပါပြီ)");
+      } catch (err) {
+        showToast("Copy ကူးမရပါ");
+      }
+      document.body.removeChild(ta);
+    };
+
+    /* ========================================================================
+       NOTE PAD + SEARCHABLE AUTOCOMPLETE
+       ======================================================================== */
+    function createEmptyNoteRow() {
+      return { name: "", shop: "", phone: "09-", address: "", item: "", qty: "", remark: "" };
+    }
+
+    function normalizePhonePrefix(val) {
+      const cleaned = String(val || "").replace(/^09-?/, "");
+      return "09-" + cleaned;
+    }
+
+    function saveNotepadToStorage() {
+      try {
+        localStorage.setItem(NOTEPAD_KEY, JSON.stringify(noteRows));
+        pushStateToCloud(false);
+      } catch (err) {
+        showToast("Note pad သိမ်းဆည်းမရပါ");
+      }
+    }
+
+    function getCatalogSearchList() {
+      const seen = new Set();
+      return items.filter(i => {
+        const n = String(i.name || "").trim();
+        if (!n || seen.has(n)) return false;
+        seen.add(n);
+        return true;
+      });
+    }
+
+    function positionNoteCatalogMenu(inputEl, menuEl) {
+      const rect = inputEl.getBoundingClientRect();
+      menuEl.style.left = `${rect.left}px`;
+      menuEl.style.width = `${Math.max(rect.width, 250)}px`;
+      const spaceBelow = window.innerHeight - rect.bottom;
+      if (spaceBelow < 230 && rect.top > 230) {
+        menuEl.style.top = "auto";
+        menuEl.style.bottom = `${window.innerHeight - rect.top + 4}px`;
+      } else {
+        menuEl.style.top = `${rect.bottom + 4}px`;
+        menuEl.style.bottom = "auto";
+      }
+    }
+
+    function renderNoteCatalogMenu(index, inputEl) {
+      const menuEl = document.getElementById(`noteCatalogMenu-${index}`);
+      if (!menuEl) return;
+      const tokens = String(inputEl.value || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const matches = getCatalogSearchList().filter(entry => {
+        if (!tokens.length) return true;
+        const hay = `${entry.name} ${entry.code} ${entry.group} ${entry.category}`.toLowerCase();
+        return tokens.every(t => hay.includes(t));
+      }).slice(0, 35);
+
+      menuEl.innerHTML = matches.length
+        ? matches.map(entry => `
+            <div class="note-combo-option" onmousedown="selectNoteCatalogItem(${index}, '${encodeURIComponent(entry.name)}')">
+              <span>${escapeHTML(entry.name)}</span>
+              <span class="note-combo-meta">${escapeHTML(entry.code)} • ${escapeHTML(entry.group)}</span>
+            </div>
+          `).join("")
+        : `<div class="note-combo-option"><span class="note-combo-meta">ကိုက်ညီသော ပစ္စည်း မတွေ့ပါ</span></div>`;
+
+      positionNoteCatalogMenu(inputEl, menuEl);
+      menuEl.classList.add("open");
+    }
+
+    window.openNoteCatalogDropdown = function (index, inputEl) {
+      clearTimeout(noteDropdownCloseTimer);
+      closeAllNoteCatalogDropdowns(index);
+      renderNoteCatalogMenu(index, inputEl);
+    };
+
+    window.handleNoteCatalogInput = function (index, inputEl) {
+      clearTimeout(noteDropdownCloseTimer);
+      updateNoteRow(index, "item", inputEl.value);
+      renderNoteCatalogMenu(index, inputEl);
+    };
+
+    window.scheduleCloseNoteCatalogDropdown = function (index) {
+      noteDropdownCloseTimer = setTimeout(() => {
+        document.getElementById(`noteCatalogMenu-${index}`)?.classList.remove("open");
+      }, 160);
+    };
+
+    function closeAllNoteCatalogDropdowns(exceptIdx = null) {
+      document.querySelectorAll(".note-combo-menu").forEach(el => {
+        if (exceptIdx !== null && el.id === `noteCatalogMenu-${exceptIdx}`) return;
+        el.classList.remove("open");
+      });
+    }
+
+    window.selectNoteCatalogItem = function (index, encodedName) {
+      clearTimeout(noteDropdownCloseTimer);
+      if (!noteRows[index]) return;
+      noteRows[index].item = decodeURIComponent(encodedName);
+      saveNotepadToStorage();
+      closeAllNoteCatalogDropdowns();
+      renderNotepad();
+    };
+
+    function renderNotepad() {
+      const tbody = document.getElementById("notepadBody");
+      if (!tbody) return;
+      if (!noteRows.length) noteRows = [createEmptyNoteRow()];
+
+      tbody.innerHTML = noteRows.map((row, idx) => `
+        <tr>
+          <td style="text-align:center; font-weight:800;">${idx + 1}</td>
+          <td><input type="text" class="note-cell-input" value="${escapeHTML(row.name)}" placeholder="အမည်" oninput="updateNoteRow(${idx},'name',this.value)" /></td>
+          <td><input type="text" class="note-cell-input" value="${escapeHTML(row.shop)}" placeholder="ဆိုင်အမည်" oninput="updateNoteRow(${idx},'shop',this.value)" /></td>
+          <td><input type="text" class="note-cell-input" value="${escapeHTML(normalizePhonePrefix(row.phone))}" placeholder="09-..." oninput="handlePhoneInput(${idx},this)" /></td>
+          <td><input type="text" class="note-cell-input" value="${escapeHTML(row.address)}" placeholder="လိပ်စာ" oninput="updateNoteRow(${idx},'address',this.value)" /></td>
+          <td>
+            <div class="note-combo">
+              <input type="text" class="note-cell-input" value="${escapeHTML(row.item)}" placeholder="jel, 90, g ရိုက်ရှာပါ..." autocomplete="off"
+                onfocus="openNoteCatalogDropdown(${idx},this)"
+                oninput="handleNoteCatalogInput(${idx},this)"
+                onblur="scheduleCloseNoteCatalogDropdown(${idx})" />
+              <div id="noteCatalogMenu-${idx}" class="note-combo-menu"></div>
+            </div>
+          </td>
+          <td><input type="number" min="0" step="1" class="note-cell-input" value="${escapeHTML(row.qty)}" placeholder="0" oninput="updateNoteRow(${idx},'qty',this.value)" /></td>
+          <td><input type="text" class="note-cell-input" value="${escapeHTML(row.remark)}" placeholder="မှတ်ချက်" oninput="updateNoteRow(${idx},'remark',this.value)" /></td>
+          <td style="text-align:center;"><button type="button" class="btn-row-del" onclick="deleteNoteRow(${idx})">✕</button></td>
+        </tr>
+      `).join("");
+    }
+
+    window.updateNoteRow = function (index, field, value) {
+      if (!noteRows[index]) return;
+      noteRows[index][field] = value;
+      saveNotepadToStorage();
+    };
+
+    window.handlePhoneInput = function (index, inputEl) {
+      const normalized = normalizePhonePrefix(inputEl.value);
+      if (inputEl.value !== normalized) inputEl.value = normalized;
+      updateNoteRow(index, "phone", normalized);
+    };
+
+    window.addNoteRow = function () {
+      noteRows.push(createEmptyNoteRow());
+      saveNotepadToStorage();
+      renderNotepad();
+      showToast("Row အသစ် ထည့်ပြီးပါပြီ");
+    };
+
+    window.deleteNoteRow = function (index) {
+      noteRows.splice(index, 1);
+      if (!noteRows.length) noteRows = [createEmptyNoteRow()];
+      saveNotepadToStorage();
+      renderNotepad();
+      showToast("Row ဖျက်ပြီးပါပြီ");
+    };
+
+    window.clearNotepadRows = function () {
+      noteRows = [createEmptyNoteRow()];
+      saveNotepadToStorage();
+      renderNotepad();
+      showToast("Note pad ရှင်းလင်းပြီးပါပြီ");
+    };
+
+    window.exportNotepadCSV = function () {
+      const headers = ["စဉ်", "အမည်", "ဆိုင်အမည်", "ဖုန်းနံပါတ်", "လိပ်စာ", "ပစ္စည်းအမျိုးအစား", "အရေအတွက်", "မှတ်ချက်"];
+      const rows = noteRows.map((r, i) => [
+        i + 1, r.name, r.shop, normalizePhonePrefix(r.phone), r.address, r.item, r.qty, r.remark
+      ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
+      downloadBlob("\uFEFF" + [headers.join(","), ...rows].join("\n"), "MSS_Note_Pad_Orders.csv", "text/csv;charset=utf-8;");
+      showToast("Note pad CSV ထုတ်ပြီးပါပြီ");
+    };
+
+    window.switchTab = function (tabName) {
+      closeAllNoteCatalogDropdowns();
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+
+      document.getElementById(`view-${tabName}`).classList.add("active");
+      document.getElementById(`nav-${tabName}`).classList.add("active");
+
+      if (tabName === "cart") {
+        renderCart();
+      } else if (tabName === "notepad") {
+        renderNotepad();
+      }
+    };
+
+    /* ========================================================================
+       CRUD: ADD / EDIT / DELETE ITEMS
+       ======================================================================== */
+    window.openItemModal = function (itemId = null) {
+      const modal = document.getElementById("itemModal");
+      const deleteBtn = document.getElementById("btnDeleteItem");
+
+      if (itemId) {
+        const item = items.find(i => i.id === itemId);
+        if (!item) return;
+        document.getElementById("modalTitle").textContent = "ပစ္စည်းအချက်အလက် ပြင်ဆင်ရန်";
+        document.getElementById("editItemId").value = item.id;
+        document.getElementById("fieldCategory").value = item.category;
+        document.getElementById("fieldGroup").value = item.group;
+        document.getElementById("fieldCode").value = item.code;
+        document.getElementById("fieldUom").value = item.uom;
+        document.getElementById("fieldName").value = item.name;
+        document.getElementById("fieldOldPrice").value = item.oldPrice;
+        document.getElementById("fieldNewPrice").value = item.newPrice;
+        deleteBtn.style.display = "inline-block";
+      } else {
+        document.getElementById("modalTitle").textContent = "ပစ္စည်းအသစ် ထည့်ရန်";
+        document.getElementById("itemForm").reset();
+        document.getElementById("editItemId").value = "";
+        if (selectedCategory !== "All") {
+          document.getElementById("fieldCategory").value = selectedCategory;
+        }
+        if (selectedGroup !== "All") {
+          document.getElementById("fieldGroup").value = selectedGroup;
+        }
+        deleteBtn.style.display = "none";
+      }
+
+      modal.classList.add("open");
+    };
+
+    window.closeItemModal = function () {
+      document.getElementById("itemModal").classList.remove("open");
+    };
+
+    window.saveItemForm = function (event) {
+      event.preventDefault();
+      const id = document.getElementById("editItemId").value;
+      const category = document.getElementById("fieldCategory").value.trim();
+      const group = document.getElementById("fieldGroup").value.trim();
+      const code = document.getElementById("fieldCode").value.trim();
+      const uom = document.getElementById("fieldUom").value;
+      const name = document.getElementById("fieldName").value.trim();
+      const oldPrice = Number(document.getElementById("fieldOldPrice").value) || 0;
+      const newPrice = Number(document.getElementById("fieldNewPrice").value) || 0;
+
+      let pct = "0%";
+      if (oldPrice > 0 && newPrice !== oldPrice) {
+        const diffPct = Math.round(((newPrice - oldPrice) / oldPrice) * 100);
+        pct = `${diffPct}%`;
+      }
+
+      if (id) {
+        const idx = items.findIndex(i => i.id === id);
+        if (idx !== -1) {
+          items[idx] = { ...items[idx], category, group, code, uom, name, oldPrice, newPrice, pct };
+        }
+        showToast("ပြင်ဆင်သိမ်းဆည်းပြီးပါပြီ");
+      } else {
+        const newItem = {
+          id: "custom_" + Date.now(),
+          category,
+          group,
+          code,
+          uom,
+          name,
+          oldPrice,
+          newPrice,
+          pct
+        };
+        items.unshift(newItem);
+        showToast("ပစ္စည်းအသစ် ထည့်သွင်းပြီးပါပြီ");
+      }
+
+      saveItemsToStorage();
+      renderCategoryPills();
+      renderGroupPills();
+      renderItems();
+      closeItemModal();
+    };
+
+    window.deleteCurrentItem = function () {
+      const id = document.getElementById("editItemId").value;
+      if (!id) return;
+      items = items.filter(i => i.id !== id);
+      delete cart[id];
+      saveItemsToStorage();
+      saveCartToStorage();
+      updateCartBadge();
+      renderCategoryPills();
+      renderGroupPills();
+      renderItems();
+      closeItemModal();
+      showToast("ပစ္စည်းကို ဖျက်လိုက်ပါပြီ");
+    };
+
+    /* ========================================================================
+       EXPORT CSV / JSON & IMPORT / RESET
+       ======================================================================== */
+    window.exportCSV = function () {
+      const headers = ["Category", "Item Group", "Internal Reference", "Name", "UOM", "Price (04.11.2026)", "MSS Sale Price (05.12.2026)", "Change %"];
+      const rows = items.map(i => [
+        `"${i.category.replace(/"/g, '""')}"`,
+        `"${i.group.replace(/"/g, '""')}"`,
+        `"${i.code.replace(/"/g, '""')}"`,
+        `"${i.name.replace(/"/g, '""')}"`,
+        `"${i.uom}"`,
+        i.oldPrice,
+        i.newPrice,
+        `"${i.pct}"`
+      ].join(","));
+
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      downloadBlob(csvContent, "MSS_Price_List_05_12_2026.csv", "text/csv;charset=utf-8;");
+      showToast("Excel (CSV) ဖိုင် ထုတ်ပြီးပါပြီ");
+    };
+
+    window.exportJSON = function () {
+      const jsonContent = JSON.stringify(items, null, 2);
+      downloadBlob(jsonContent, "MSS_Price_List_Backup.json", "application/json");
+      showToast("Backup (JSON) ဖိုင် သိမ်းပြီးပါပြီ");
+    };
+
+    function downloadBlob(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    window.importJSON = function (event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            showToast("ဖိုင်ပုံစံ မှားယွင်းနေပါသည်");
+            return;
+          }
+          items = parsed;
+          saveItemsToStorage();
+          renderCategoryPills();
+          renderGroupPills();
+          renderItems();
+          showToast(`Backup မှ ပစ္စည်း ${items.length} မျိုး ပြန်ထည့်ပြီးပါပြီ`);
+        } catch (err) {
+          showToast("JSON ဖိုင် ဖတ်မရပါ");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    };
+
+    window.openResetModal = function () {
+      document.getElementById("resetModal").classList.add("open");
+    };
+
+    window.closeResetModal = function () {
+      document.getElementById("resetModal").classList.remove("open");
+    };
+
+    window.confirmResetData = function () {
+      items = buildDefaultDataset();
+      saveItemsToStorage();
+      selectedCategory = "All";
+      selectedGroup = "All";
+      renderCategoryPills();
+      renderGroupPills();
+      renderItems();
+      closeResetModal();
+      showToast("မူလစာရွက် (၆) ရွက်စာ ပစ္စည်း ၂၄၁ မျိုး ပြန်ထားပြီးပါပြီ");
+    };
+
+    /* ========================================================================
+       EVENT LISTENERS & BOOTSTRAP
+       ======================================================================== */
+    document.getElementById("searchInput").addEventListener("input", function (e) {
+      searchQuery = e.target.value;
+      const clearBtn = document.getElementById("clearSearchBtn");
+      if (searchQuery.length > 0) {
+        clearBtn.classList.add("visible");
+      } else {
+        clearBtn.classList.remove("visible");
+      }
+      renderItems();
+    });
+
+    window.addEventListener("scroll", e => {
+      if (e.target && e.target.classList && e.target.classList.contains("note-combo-menu")) return;
+      closeAllNoteCatalogDropdowns();
+    }, true);
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      renderCategoryPills();
+      renderGroupPills();
+      renderItems();
+      renderNotepad();
+      updateCartBadge();
+      initCloudSync();
+    });
+  </script>
+</body>
+</html>
